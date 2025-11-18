@@ -1,0 +1,49 @@
+<h2 class="title">Student Registration Form</h2>
+<p class="subtitle">Please fill the details below to register</p>
+
+<div class="container">
+
+    <form #studentForm="ngForm" (ngSubmit)="submitForm(studentForm)" class="form-box">
+
+        <label>Full Name :</label>
+        <input type="text" name="fullName" ngModel required minlength="3" #nameCtrl="ngModel"
+               placeholder="Enter your name">
+        <div *ngIf="nameCtrl.invalid && nameCtrl.touched" class="error">
+            Name must be at least 3 characters
+        </div>
+
+        <label>Email :</label>
+        <input type="email" name="email" ngModel required email #emailCtrl="ngModel"
+               placeholder="Enter your email">
+        <div *ngIf="emailCtrl.invalid && emailCtrl.touched" class="error">
+            Enter valid email
+        </div>
+
+        <label>Course :</label>
+        <select name="course" ngModel required>
+            <option value="">Select Course</option>
+            <option value="Angular">Angular</option>
+            <option value="Java">Java</option>
+            <option value="Python">Python</option>
+        </select>
+
+        <label>Gender :</label>
+        <div class="gender-box">
+            <label><input type="radio" name="gender" ngModel value="Male"> Male</label>
+            <label><input type="radio" name="gender" ngModel value="Female"> Female</label>
+        </div>
+
+        <button type="submit" [disabled]="studentForm.invalid" class="btn">Register</button>
+
+    </form>
+
+    <div class="submitted-box" *ngIf="formData.fullName">
+    <h3>Submitted Data</h3>
+    <p><b>Name :</b> {{ formData.fullName }}</p>
+    <p><b>Email :</b> {{ formData.email }}</p>
+    <p><b>Course :</b> {{ formData.course }}</p>
+    <p><b>Gender :</b> {{ formData.gender }}</p>
+</div>
+
+
+</div>
